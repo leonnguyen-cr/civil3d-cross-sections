@@ -1,0 +1,3 @@
+tools/rc.exe
+tools/rc.runtimeconfig.json
+*.dll
