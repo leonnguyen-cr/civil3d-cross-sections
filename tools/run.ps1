@@ -25,6 +25,7 @@ $scrFile = Join-Path $work "run_$PID.scr"; $scr | Set-Content $scrFile -Encoding
 foreach ($k in $Env.Keys) { Set-Item "env:$k" $Env[$k] }
 if ($Save -and (Get-FileHash -LiteralPath $Dwg).Hash -ne $h0) { throw 'DWG changed before run' }
 $p = Start-Process "$Acad\accoreconsole.exe" -ArgumentList "/i `"$Dwg`" /s `"$scrFile`" /product C3D /l en-US" -WindowStyle Hidden -PassThru -RedirectStandardOutput $Log
+$null = $p.Handle   # keeps the exit code readable
 if (-not $p.WaitForExit(900000)) { Stop-Process -Id $p.Id -Force; throw 'TIMEOUT' }
 if ($Save -and $BackupDir) {
   $ob = Join-Path $BackupDir ([IO.Path]::GetFileName($bak))
