@@ -155,6 +155,6 @@ Pass them with `-Env`. Only the first two are always needed.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Made by leonnguyen-cr.
+MIT, see [LICENSE](LICENSE). Made by Leon Nguyen.
 
 This is not an Autodesk product. Autodesk, AutoCAD and Civil 3D are trademarks of Autodesk, Inc.
